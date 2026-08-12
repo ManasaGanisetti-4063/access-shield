@@ -1,0 +1,38 @@
+specVersion: '3.0'
+metadata:
+  name: com.tecnics.accessshield
+type: application
+framework:
+  name: SAPUI5
+  version: '1.120.0'
+  libraries:
+    - name: sap.m
+    - name: sap.ui.core
+    - name: themelib_sap_horizon
+resources:
+  configuration:
+    paths:
+      webapp: webapp
+builder:
+  resources:
+    excludes:
+      - /test/**
+      - /localService/**
+  customTasks:
+    - name: deploy-to-abap
+      afterTask: generateCachebusterInfo
+      configuration:
+        verbose: true
+        target:
+          url: http://202.153.35.211:50000/
+          client: '100'
+          scp: false
+          strictSsl: false
+        app:
+          name: ZFIORI_ACSHIELD
+          description: AccessShield App on Fiori Launchpad
+          package: ZPACK_ACCESS_SHIELD
+          transport: S4HK905115
+        exclude:
+          - /test/
+          - /react-app/static/media/
